@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mercedes-Benz - Go-On</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #111;
+      color: black;
+      margin: 0;
+      padding: 0;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #000;
+      padding: 15px 40px;
+    }
+
+    nav .logo {
+      font-size: 24px;
+      font-weight: bold;
+      color: #00bfff;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+    }
+
+    nav ul li a {
+      color: white;
+      text-decoration: none;
+      font-size: 16px;
+    }
+
+    .brand-title {
+      text-align: center;
+      margin: 20px 0;
+      font-size: 28px;
+      color: #00bfff;
+    }
+
+    .cars {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      padding: 20px;
+      justify-items: center;
+    }
+
+    .car-card {
+      background: #222;
+      border-radius: 15px;
+      overflow: hidden;
+      text-align: center;
+      transition: transform 0.3s ease;
+      cursor: pointer;
+    }
+
+    .car-card:hover {
+      transform: scale(1.05);
+    }
+
+    .car-card img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+    }
+
+    .car-card h3 {
+      margin: 10px 0;
+    }
+
+    /* Modal Popup */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 100;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      overflow: auto;
+      background-color: rgba(0, 0, 0, 0.8);
+    }
+
+    .modal-content {
+      background-color: #1c1c1c;
+      margin: 8% auto;
+      padding: 20px;
+      border-radius: 10px;
+      width: 90%;
+      max-width: 600px;
+      color: white;
+      text-align: center;
+      position: relative;
+      line-height: 1.6;
+    }
+
+    .modal-content img {
+      width: 100%;
+      border-radius: 10px;
+      margin-bottom: 15px;
+    }
+
+    .close {
+      position: absolute;
+      top: 10px;
+      right: 15px;
+      color: white;
+      font-size: 24px;
+      cursor: pointer;
+    }
+
+    .close:hover {
+      color: red;
+    }
+
+    #modalInfo {
+      white-space: pre-line; /* Allows line breaks */
+    }
+    .a{
+      color: white;
+      text-decoration: none;
+    }
+    .a:hover{
+      color: #00bfff;
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="logo"><a href="">Go-On</a></div>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="contact.html">Contact Us</a></li>
+    </ul>
+  </nav>
+
+  <h2 class="brand-title">Mercedes-Benz Models</h2>
+
+  <section class="cars">
+    <div class="car-card" data-name="Mercedes C-Class" data-info="Model: C-Class. Compact Luxury Sedan. Engine: 2.0L Turbo. Price: Contact for details." data-img="./c_class.jpg">
+      <img src="./c_class.jpg" alt="Mercedes C-Class">
+      <h3>C-Class</h3>
+    </div>
+    <div class="car-card" data-name="Mercedes S-Class" data-info="Model: S-Class. Flagship Luxury Sedan. Engine: Inline-6/V8. Price: Contact for details." data-img="./s_class.jpg">
+      <img src="./s_class.jpg" alt="Mercedes S-Class">
+      <h3>S-Class</h3>
+    </div>
+    <div class="car-card" data-name="Mercedes G-Wagon" data-info="Model: G-Wagon. Off-Road SUV. Engine: V8. Price: Contact for details." data-img="./g_wagon.jpg">
+      <img src="./g_wagon.jpg" alt="Mercedes G-Wagon">
+      <h3>G-Wagon</h3>
+    </div>
+    <div class="car-card" data-name="Mercedes E-Class" data-info="Model: E-Class. Mid-Size Luxury Sedan. Engine: 2.0L Turbo. Price: Contact for details." data-img="./e_class.jpg">
+      <img src="./e_class.jpg" alt="Mercedes E-Class">
+      <h3>E-Class</h3>
+    </div>
+    <div class="car-card" data-name="Mercedes A-Class" data-info="Model: A-Class. Subcompact Luxury Sedan/Hatch. Engine: 1.3L/2.0L Turbo. Price: Contact for details." data-img="./a_class.jpg">
+      <img src="./a_class.jpg" alt="Mercedes A-Class">
+      <h3>A-Class</h3>
+    </div>
+    <div class="car-card" data-name="Mercedes GLC" data-info="Model: GLC. Compact Luxury SUV. Engine: 2.0L Turbo. Price: Contact for details." data-img="./glc.jpg">
+      <img src="./glc.jpg" alt="Mercedes GLC">
+      <h3>GLC</h3>
+    </div>
+    <div class="car-card" data-name="Mercedes GLE" data-info="Model: GLE. Mid-Size Luxury SUV. Engine: 2.0L/3.0L Turbo. Price: Contact for details." data-img="./gle.jpg">
+      <img src="./gle.jpg" alt="Mercedes GLE">
+      <h3>GLE</h3>
+    </div>
+    <div class="car-card" data-name="Mercedes GLS" data-info="Model: GLS. Full-Size Luxury SUV. Engine: Inline-6/V8. Price: Contact for details." data-img="./gls.jpg">
+      <img src="./gls.jpg" alt="Mercedes GLS">
+      <h3>GLS</h3>
+    </div>
+    <div class="car-card" data-name="Mercedes AMG GT" data-info="Model: AMG GT. Sports Car. Engine: V8 Biturbo. Price: Contact for details." data-img="./amg_gt.jpg">
+      <img src="./amg_gt.jpg" alt="Mercedes AMG GT">
+      <h3>AMG GT</h3>
+    </div>
+    <div class="car-card" data-name="Mercedes EQC" data-info="Model: EQC. Electric SUV. Type: EV. Range: 350-400 km. Price: Contact for details." data-img="./eqc.jpg">
+      <img src="./eqc.jpg" alt="Mercedes EQC">
+      <h3>EQC</h3>
+    </div>
+    <div class="car-card" data-name="Mercedes EQS" data-info="Model: EQS. Electric Luxury Sedan. Type: EV. Range: Up to 770 km. Price: Contact for details." data-img="./eqs.jpg">
+      <img src="./eqs.jpg" alt="Mercedes EQS">
+      <h3>EQS</h3>
+    </div>
+    <div class="car-card" data-name="Mercedes EQB" data-info="Model: EQB. Electric Compact SUV. Type: EV. Range: 390-420 km. Price: Contact for details." data-img="./eqb.jpg">
+      <img src="./eqb.jpg" alt="Mercedes EQB">
+      <h3>EQB</h3>
+    </div>
+    <div class="car-card" data-name="Mercedes SL-Class" data-info="Model: SL-Class. Luxury Roadster. Engine: V8 Biturbo. Price: Contact for details." data-img="./sl_class.jpg">
+      <img src="./sl_class.jpg" alt="Mercedes SL-Class">
+      <h3>SL-Class</h3>
+    </div>
+    <div class="car-card" data-name="Mercedes CLA" data-info="Model: CLA. Compact 4-Door Coupe. Engine: 2.0L Turbo. Price: Contact for details." data-img="./cla.jpg">
+      <img src="./cla.jpg" alt="Mercedes CLA">
+      <h3>CLA</h3>
+    </div>
+    <div class="car-card" data-name="Mercedes CLS" data-info="Model: CLS. Mid-Size 4-Door Coupe. Engine: Inline-6. Price: Contact for details." data-img="./cls.jpg">
+      <img src="./cls.jpg" alt="Mercedes CLS">
+      <h3>CLS</h3>
+    </div>
+    <div class="car-card" data-name="Mercedes Maybach" data-info="Model: Maybach. Ultra Luxury Sedan. Engine: V12. Price: Contact for details." data-img="./maybach.jpg">
+      <img src="./maybach.jpg" alt="Mercedes Maybach">
+      <h3>Maybach</h3>
+    </div>
+    <div class="car-card" data-name="Mercedes V-Class" data-info="Model: V-Class. Luxury Minivan. Engine: 2.0L Diesel. Price: Contact for details." data-img="./v_class.jpg">
+      <img src="./v_class.jpg" alt="Mercedes V-Class">
+      <h3>V-Class</h3>
+    </div>
+    <div class="car-card" data-name="Mercedes X-Class" data-info="Model: X-Class. Luxury Pickup Truck. Engine: V6 Diesel. Price: Contact for details." data-img="./x_class.jpg">
+      <img src="./x_class.jpg" alt="Mercedes X-Class">
+      <h3>X-Class</h3>
+    </div>
+    <div class="car-card" data-name="Mercedes GLA" data-info="Model: GLA. Subcompact Luxury SUV. Engine: 1.3L/2.0L Turbo. Price: Contact for details." data-img="./gla.jpg">
+      <img src="./gla.jpg" alt="Mercedes GLA">
+      <h3>GLA</h3>
+    </div>
+    <div class="car-card" data-name="Mercedes AMG A45" data-info="Model: AMG A45. High-Performance Hatch. Engine: 2.0L Turbo. Horsepower: 416 hp. Price: Contact for details." data-img="./amg_a45.jpg">
+      <img src="./amg_a45.jpg" alt="Mercedes AMG A45">
+      <h3>AMG A45</h3>
+    </div>
+    <div class="car-card" data-name="Mercedes AMG C63" data-info="Model: AMG C63. High-Performance Sedan. Engine: V8 Biturbo. Price: Contact for details." data-img="./amg_c63.jpg">
+      <img src="./amg_c63.jpg" alt="Mercedes AMG C63">
+      <h3>AMG C63</h3>
+    </div>
+  </section>
+
+  <div id="carModal" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <img id="modalImg" src="" alt="">
+      <h2 id="modalTitle"></h2>
+      <p id="modalInfo"></p>
+      <p style="margin-top:15px; color:#ffffff;"><a class="a" href="./contact.html">Please contact us for more details.</a></p>
+    </div>
+  </div>
+
+  <script>
+    const modal = document.getElementById("carModal");
+    const modalImg = document.getElementById("modalImg");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalInfo = document.getElementById("modalInfo");
+    const closeBtn = document.querySelector(".close");
+
+    document.querySelectorAll(".car-card").forEach(card => {
+      card.addEventListener("click", () => {
+        modal.style.display = "block";
+        modalImg.src = card.dataset.img;
+        modalTitle.textContent = card.dataset.name;
+        modalInfo.textContent = card.dataset.info;
+      });
+    });
+
+    closeBtn.onclick = () => (modal.style.display = "none");
+    window.onclick = (e) => { if (e.target === modal) modal.style.display = "none"; };
+  </script>
+</body>
+</html>

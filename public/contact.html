@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us - Go-On Exclusive Cars</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <nav>
+    <div class="logo"><a href="./index.html">Go-On</a></div>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="#">Location</a></li>
+      <li><a href="contact.html">Contact Us</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero -->
+
+  <header class="hero">
+    <div class="hero-overlay">
+      <div class="hero-content">
+        <h1>Let's find your dream car</h1>
+        <p>Luxury. Performance. Style. Tell us what you want and we'll make it happen.</p>
+        <a href="#bookingForm" class="cta">Request a Callback</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container contact-page">
+    <section class="contact-grid">
+      <aside class="contact-info">
+        <div class="info-card">
+          <div class="icon">📞</div>
+          <div>
+            <h4>Call Us</h4>
+            <p>+91 7032672637</p>
+          </div>
+        </div>
+
+        <div class="info-card">
+          <div class="icon">📍</div>
+          <div>
+            <h4>Visit</h4>
+            <p>Go-On Company<br>bangalore City, India</p>
+          </div>
+        </div>
+
+        <div class="info-card">
+          <div class="icon">⏰</div>
+          <div>
+            <h4>Hours</h4>
+            <p>Mon - Sat: 9:00 AM - 7:00 PM</p>
+          </div>
+        </div>
+
+        <div class="map" aria-hidden="true">
+          <!-- Simple decorative map image fallback -->
+          <img src="index.jpg" alt="Showroom preview">
+        </div>
+      </aside>
+
+      <section class="contact-form-card">
+  <h2>Get in touch</h2>
+  <p class="muted">Complete the form and our specialist will contact you within 24 hours.</p>
+
+  <form id="bookingForm" novalidate>
+    <!-- Full Name Field -->
+    <div class="field">
+      <input type="text" id="name" name="name" required placeholder=" " aria-label="Full name">
+      <label for="name">Full name</label>
+    </div>
+
+    <!-- Email and Phone Fields Side by Side -->
+    <div class="field two-up">
+      <div>
+        <input type="email" id="email" name="email" required placeholder=" " aria-label="Email address">
+        <label for="email">Email address</label>
+      </div>
+    </div>
+    <div class="field two-up">
+      <div>
+        <input type="tel" id="phone" name="phone" required placeholder=" " aria-label="Phone number">
+        <label for="phone">Phone number</label>
+      </div>
+    </div>
+
+    <!-- Car Brand Dropdown -->
+    <div class="field">
+      <select id="car" name="car" required aria-label="Preferred car brand">
+        <option value="" disabled selected>--Choose a Brand--</option>
+        <option value="Rolls-Royce">Rolls-Royce</option>
+        <option value="BMW">BMW</option>
+        <option value="Audi">Audi</option>
+        <option value="Mercedes-Benz">Mercedes-Benz</option>
+        <option value="Ford">Ford</option>
+      </select>
+      <label class="select-label" for="car">Preferred brand</label>
+    </div>
+
+    <!-- Message Field -->
+    <div class="field">
+      <textarea id="message" name="message" rows="4" placeholder=" " aria-label="Your requirements"></textarea>
+      <label for="message">Tell us about your requirements (model, color, budget)</label>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="actions">
+      <button type="submit" class="book-btn">Submit request</button>
+      <button type="button" id="callMe" class="ghost">Call me back</button>
+    </div>
+  </form>
+
+  <!-- Submission History -->
+  <div id="submissionHistory" class="muted small"></div>
+</section>
+
+<!-- Why Choose Us Section -->
+<section class="why-choose">
+  <h3>Why choose Go-On?</h3>
+  <div class="reasons">
+    <div class="reason">Handpicked luxury cars</div>
+    <div class="reason">Transparent pricing</div>
+    <div class="reason">Dedicated customer specialist</div>
+  </div>
+</section>
+
+  </main>
+
+  ...
+  <div id="submissionHistory" class="muted small"></div>
+</section>
+
+...
+
+  </main>
+
+  <div id="confirmOverlay" class="overlay hidden" role="dialog" aria-modal="true">
+    <div class="confirm-box">
+      <div class="check">✓</div>
+      <h4>Request received</h4>
+      <p>Thank you! Our team will contact you within 24 hours.</p>
+      <button id="closeOverlay" class="book-btn">Close</button>
+    </div>
+  </div>
+
+  <div id="signInRequiredOverlay" class="overlay hidden" role="dialog" aria-modal="true">
+    <div class="confirm-box">
+      <div class="icon sign-in-icon">🔒</div> 
+      <h4>Sign In Required</h4>
+      <p>Please sign in to your account to submit a request.</p>
+      <a href="signin.html" class="book-btn" style="text-decoration: none; display: block; margin-bottom: 10px;">Sign In</a>
+      <button id="closeSignInOverlay" class="ghost">Cancel</button>
+    </div>
+  </div>
+
+</body>
+</html>
+
+</body>
+</html>

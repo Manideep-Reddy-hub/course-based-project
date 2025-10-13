@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Audi - Go-On</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #111;
+      color: black;
+      margin: 0;
+      padding: 0;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #000;
+      padding: 15px 40px;
+    }
+
+    nav .logo {
+      font-size: 24px;
+      font-weight: bold;
+      color: #ff0000;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+    }
+
+    nav ul li a {
+      color: white;
+      text-decoration: none;
+      font-size: 16px;
+    }
+
+    .brand-title {
+      text-align: center;
+      margin: 20px 0;
+      font-size: 28px;
+      color: #ff0000;
+    }
+
+    .cars {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      padding: 20px;
+      justify-items: center;
+    }
+
+    .car-card {
+      background: #222;
+      border-radius: 15px;
+      overflow: hidden;
+      text-align: center;
+      transition: transform 0.3s ease;
+      cursor: pointer;
+    }
+
+    .car-card:hover {
+      transform: scale(1.05);
+    }
+
+    .car-card img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+    }
+
+    .car-card h3 {
+      margin: 10px 0;
+      color: rgb(0, 0, 0);
+    }
+
+    /* Modal Popup */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 100;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      overflow: auto;
+      background-color: rgba(0, 0, 0, 0.8);
+    }
+
+    .modal-content {
+      background-color: #1c1c1c;
+      margin: 8% auto;
+      padding: 20px;
+      border-radius: 10px;
+      width: 90%;
+      max-width: 600px;
+      color: white;
+      text-align: center;
+      position: relative;
+      line-height: 1.6;
+    }
+
+    .modal-content img {
+      width: 100%;
+      border-radius: 10px;
+      margin-bottom: 15px;
+    }
+
+    .close {
+      position: absolute;
+      top: 10px;
+      right: 15px;
+      color: white;
+      font-size: 24px;
+      cursor: pointer;
+    }
+
+    .close:hover {
+      color: red;
+    }
+
+    .a {
+      color: white;
+      text-decoration: none;
+    }
+
+    .a:hover {
+      color: #ff0000;
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="logo"><a href="index.html">Go-On</a></div>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="contact.html">Contact Us</a></li>
+    </ul>
+  </nav>
+
+  <h2 class="brand-title">Audi Models</h2>
+
+  <section class="cars">
+    <div class="car-card" data-name="Audi A3" data-info="Model: Audi A3 Engine: 1.5L TFSI Petrol Horsepower: 150 hp Fuel Capacity: 50 L Price: ₹45 Lakh" data-img="./a3.jpg">
+      <img src="./a3.jpg" alt="Audi A3">
+      <h3>Audi A3</h3>
+    </div>
+
+    <div class="car-card" data-name="Audi A4" data-info="Model: Audi A4 Engine: 2.0L TFSI Petrol Horsepower: 190 hp Fuel Capacity: 54 L Price: ₹55 Lakh" data-img="./a4.jpg">
+      <img src="./a4.jpg" alt="Audi A4">
+      <h3>Audi A4</h3>
+    </div>
+
+    <div class="car-card" data-name="Audi A5" data-info="Model: Audi A5 Engine: 2.0L TFSI Petrol Horsepower: 250 hp Fuel Capacity: 58 L Price: ₹70 Lakh" data-img="./a5.jpg">
+      <img src="./a5.jpg" alt="Audi A5">
+      <h3>Audi A5</h3>
+    </div>
+
+    <div class="car-card" data-name="Audi A6" data-info="Model: Audi A6 Engine: 2.0L Mild Hybrid Petrol Horsepower: 245 hp Fuel Capacity: 73 L Price: ₹70–75 Lakh" data-img="./audia6.jpg">
+      <img src="./audia6.jpg" alt="Audi A6">
+      <h3>Audi A6</h3>
+    </div>
+
+    <div class="car-card" data-name="Audi A7" data-info="Model: Audi A7 Engine: 3.0L V6 Petrol Horsepower: 335 hp Fuel Capacity: 73 L Price: ₹90 Lakh" data-img="./a7.jpg">
+      <img src="./a7.jpg" alt="Audi A7">
+      <h3>Audi A7</h3>
+    </div>
+
+    <div class="car-card" data-name="Audi A8" data-info="Model: Audi A8 L Engine: 3.0L V6 Mild Hybrid Horsepower: 340 hp Fuel Capacity: 82 L Price: ₹1.6 Crore" data-img="./a8.jpg">
+      <img src="./a8.jpg" alt="Audi A8">
+      <h3>Audi A8</h3>
+    </div>
+
+    <div class="car-card" data-name="Audi Q3" data-info="Model: Audi Q3 Engine: 2.0L TFSI Petrol Horsepower: 187 hp Fuel Capacity: 60 L Price: ₹45–55 Lakh" data-img="./q3.jpg">
+      <img src="./q3.jpg" alt="Audi Q3">
+      <h3>Audi Q3</h3>
+    </div>
+
+    <div class="car-card" data-name="Audi Q5" data-info="Model: Audi Q5 Engine: 2.0L TFSI Petrol Horsepower: 249 hp Fuel Capacity: 70 L Price: ₹65–70 Lakh" data-img="./q5.jpg">
+      <img src="./q5.jpg" alt="Audi Q5">
+      <h3>Audi Q5</h3>
+    </div>
+
+    <div class="car-card" data-name="Audi Q7" data-info="Model: Audi Q7 Engine: 3.0L V6 Petrol Horsepower: 340 hp Fuel Capacity: 85 L Price: ₹90 Lakh–1.1 Crore" data-img="./audiq7.jpg">
+      <img src="./audiq7.jpg" alt="Audi Q7">
+      <h3>Audi Q7</h3>
+    </div>
+
+    <div class="car-card" data-name="Audi Q8" data-info="Model: Audi Q8 Engine: 3.0L TFSI Mild Hybrid Horsepower: 335 hp Fuel Capacity: 85 L Price: ₹1.2 Crore" data-img="./q8.jpg">
+      <img src="./q8.jpg" alt="Audi Q8">
+      <h3>Audi Q8</h3>
+    </div>
+
+    <div class="car-card" data-name="Audi R8" data-info="Model: Audi R8 Engine: 5.2L V10 Petrol Horsepower: 602 hp Fuel Capacity: 73 L Price: ₹2.7 Crore" data-img="./r8.jpg">
+      <img src="./r8.jpg" alt="Audi R8">
+      <h3>Audi R8</h3>
+    </div>
+
+    <div class="car-card" data-name="Audi RS3" data-info="Model: Audi RS3 Engine: 2.5L Turbocharged Petrol Horsepower: 400 hp Fuel Capacity: 55 L Price: ₹1.0 Crore" data-img="./rs3.jpg">
+      <img src="./rs3.jpg" alt="Audi RS3">
+      <h3>Audi RS3</h3>
+    </div>
+
+    <div class="car-card" data-name="Audi RS5" data-info="Model: Audi RS5 Engine: 2.9L V6 Twin Turbo Horsepower: 450 hp Fuel Capacity: 58 L Price: ₹1.2 Crore" data-img="./rs5.jpg">
+      <img src="./rs5.jpg" alt="Audi RS5">
+      <h3>Audi RS5</h3>
+    </div>
+
+    <div class="car-card" data-name="Audi RS7" data-info="Model: Audi RS7 Engine: 4.0L V8 Twin Turbo Horsepower: 600 hp Fuel Capacity: 73 L Price: ₹2.2 Crore" data-img="./rs7.jpg">
+      <img src="./rs7.jpg" alt="Audi RS7">
+      <h3>Audi RS7</h3>
+    </div>
+
+    <div class="car-card" data-name="Audi S3" data-info="Model: Audi S3 Engine: 2.0L TFSI Petrol Horsepower: 306 hp Fuel Capacity: 55 L Price: ₹60 Lakh" data-img="./s3.jpg">
+      <img src="./s3.jpg" alt="Audi S3">
+      <h3>Audi S3</h3>
+    </div>
+
+    <div class="car-card" data-name="Audi S5" data-info="Model: Audi S5 Engine: 3.0L TFSI Petrol Horsepower: 349 hp Fuel Capacity: 65 L Price: ₹85 Lakh" data-img="./s5.jpg">
+      <img src="./s5.jpg" alt="Audi S5">
+      <h3>Audi S5</h3>
+    </div>
+
+    <div class="car-card" data-name="Audi S8" data-info="Model: Audi S8 Engine: 4.0L V8 Twin Turbo Horsepower: 563 hp Fuel Capacity: 82 L Price: ₹2.0 Crore" data-img="./s8.jpg">
+      <img src="./s8.jpg" alt="Audi S8">
+      <h3>Audi S8</h3>
+    </div>
+
+    <div class="car-card" data-name="Audi TT" data-info="Model: Audi TT Coupe Engine: 2.0L TFSI Petrol Horsepower: 228 hp Fuel Capacity: 50 L Price: ₹80 Lakh" data-img="./tt.jpg">
+      <img src="./tt.jpg" alt="Audi TT">
+      <h3>Audi TT</h3>
+    </div>
+
+    <div class="car-card" data-name="Audi e-tron" data-info="Model: Audi e-tron SUV Type: Electric Horsepower: 402 hp Battery: 95 kWh Range: 484 km Price: ₹1.2 Crore" data-img="./tron.jpg">
+      <img src="./tron.jpg" alt="Audi e-tron">
+      <h3>Audi e-tron</h3>
+    </div>
+
+    <div class="car-card" data-name="Audi e-tron GT" data-info="Model: Audi e-tron GT Type: Electric Horsepower: 530 hp Battery: 93.4 kWh Range: 500 km Price: ₹1.8 Crore" data-img="./tron-gt.jpg">
+      <img src="./tron-gt.jpg" alt="Audi e-tron GT">
+      <h3>Audi e-tron GT</h3>
+    </div>
+  </section>
+
+  <!-- Modal -->
+  <div id="carModal" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <img id="modalImg" src="" alt="">
+      <h2 id="modalTitle"></h2>
+      <p id="modalInfo"></p>
+      <p style="margin-top:15px; color:#ffffff;">
+        <a class="a" href="./contact.html">Please contact us for more details.</a>
+      </p>
+    </div>
+  </div>
+
+  <script>
+    const modal = document.getElementById("carModal");
+    const modalImg = document.getElementById("modalImg");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalInfo = document.getElementById("modalInfo");
+    const closeBtn = document.querySelector(".close");
+
+    document.querySelectorAll(".car-card").forEach(card => {
+      card.addEventListener("click", () => {
+        modal.style.display = "block";
+        modalImg.src = card.dataset.img;
+        modalTitle.textContent = card.dataset.name;
+        modalInfo.textContent = card.dataset.info;
+      });
+    });
+
+    closeBtn.onclick = () => (modal.style.display = "none");
+    window.onclick = (e) => { if (e.target === modal) modal.style.display = "none"; };
+  </script>
+</body>
+</html>

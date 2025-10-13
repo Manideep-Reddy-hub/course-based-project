@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ford - Go-On</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #111;
+      color: black;
+      margin: 0;
+      padding: 0;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #000;
+      padding: 15px 40px;
+    }
+
+    nav .logo {
+      font-size: 24px;
+      font-weight: bold;
+      color: #00bfff;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+    }
+
+    nav ul li a {
+      color: white;
+      text-decoration: none;
+      font-size: 16px;
+    }
+
+    .brand-title {
+      text-align: center;
+      margin: 20px 0;
+      font-size: 28px;
+      color: #00bfff;
+    }
+
+    .cars {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      padding: 20px;
+      justify-items: center;
+    }
+
+    .car-card {
+      background: #222;
+      border-radius: 15px;
+      overflow: hidden;
+      text-align: center;
+      transition: transform 0.3s ease;
+      cursor: pointer;
+    }
+
+    .car-card:hover {
+      transform: scale(1.05);
+    }
+
+    .car-card img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+    }
+
+    .car-card h3 {
+      margin: 10px 0;
+    }
+
+    /* Modal Popup */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 100;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      overflow: auto;
+      background-color: rgba(0, 0, 0, 0.8);
+    }
+
+    .modal-content {
+      background-color: #1c1c1c;
+      margin: 8% auto;
+      padding: 20px;
+      border-radius: 10px;
+      width: 90%;
+      max-width: 600px;
+      color: white;
+      text-align: center;
+      position: relative;
+      line-height: 1.6;
+    }
+
+    .modal-content img {
+      width: 100%;
+      border-radius: 10px;
+      margin-bottom: 15px;
+    }
+
+    .close {
+      position: absolute;
+      top: 10px;
+      right: 15px;
+      color: white;
+      font-size: 24px;
+      cursor: pointer;
+    }
+
+    .close:hover {
+      color: red;
+    }
+
+    #modalInfo {
+      white-space: pre-line; /* Allows line breaks */
+    }
+    .a{
+      color: white;
+      text-decoration: none;
+    }
+    .a:hover{
+      color: #00bfff;
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="logo"><a href="index.html">Go-On</a></div>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="contact.html">Contact Us</a></li>
+    </ul>
+  </nav>
+
+  <h2 class="brand-title">Ford Models</h2>
+
+  <section class="cars">
+    <div class="car-card" data-name="Ford Mustang" data-info="Model: Mustang. Muscle Car. Engine: V8/EcoBoost. Price: Contact for details." data-img="./mustang.jpg">
+        <img src="./mustang.jpg" alt="Ford Mustang">
+        <h3>Mustang</h3>
+      </a>
+    </div>
+    <div class="car-card" data-name="Ford Endeavour" data-info="Model: Endeavour. SUV. Engine: Diesel. Price: Contact for details." data-img="./endeavour.jpg">
+      <img src="./endeavour.jpg" alt="Ford Endeavour">
+      <h3>Endeavour</h3>
+    </div>
+    <div class="car-card" data-name="Ford Raptor" data-info="Model: Raptor. High-Performance Pickup. Engine: EcoBoost V6. Price: Contact for details." data-img="./raptor.jpg">
+      <img src="./raptor.jpg" alt="Ford Raptor">
+      <h3>Raptor</h3>
+    </div>
+    <div class="car-card" data-name="Ford Explorer" data-info="Model: Explorer. SUV. Engine: EcoBoost/Hybrid. Price: Contact for details." data-img="./explorer.jpg">
+      <img src="./explorer.jpg" alt="Ford Explorer">
+      <h3>Explorer</h3>
+    </div>
+    <div class="car-card" data-name="Ford F-150" data-info="Model: F-150. Full-Size Pickup. Engine: V6/V8/Hybrid. Price: Contact for details." data-img="./f150.jpg">
+      <img src="./f150.jpg" alt="F-150">
+      <h3>F-150</h3>
+    </div>
+    <div class="car-card" data-name="Ford Bronco" data-info="Model: Bronco. Off-Road SUV. Engine: EcoBoost. Price: Contact for details." data-img="./bronco.jpg">
+      <img src="./bronco.jpg" alt="Ford Bronco">
+      <h3>Bronco</h3>
+    </div>
+    <div class="car-card" data-name="Ford Fiesta" data-info="Model: Fiesta. Subcompact Car. Engine: EcoBoost. Price: Contact for details." data-img="./fiesta.jpg">
+      <img src="./fiesta.jpg" alt="Ford Fiesta">
+      <h3>Fiesta</h3>
+    </div>
+    <div class="car-card" data-name="Ford Focus" data-info="Model: Focus. Compact Car. Engine: EcoBoost. Price: Contact for details." data-img="./focus.jpg">
+      <img src="./focus.jpg" alt="Ford Focus">
+      <h3>Focus</h3>
+    </div>
+    <div class="car-card" data-name="Ford EcoSport" data-info="Model: EcoSport. Subcompact SUV. Engine: EcoBoost. Price: Contact for details." data-img="./ecosport.jpg">
+      <img src="./ecosport.jpg" alt="Ford EcoSport">
+      <h3>EcoSport</h3>
+    </div>
+    <div class="car-card" data-name="Ford Edge" data-info="Model: Edge. Mid-Size Crossover. Engine: EcoBoost. Price: Contact for details." data-img="./edge.jpg">
+      <img src="./edge.jpg" alt="Ford Edge">
+      <h3>Edge</h3>
+    </div>
+    <div class="car-card" data-name="Ford Escape" data-info="Model: Escape. Compact SUV. Engine: EcoBoost/Hybrid. Price: Contact for details." data-img="./escape.jpg">
+      <img src="./escape.jpg" alt="Ford Escape">
+      <h3>Escape</h3>
+    </div>
+    <div class="car-card" data-name="Ford Taurus" data-info="Model: Taurus. Full-Size Sedan. Engine: EcoBoost. Price: Contact for details." data-img="./taurus.jpg">
+      <img src="./taurus.jpg" alt="Ford Taurus">
+      <h3>Taurus</h3>
+    </div>
+    <div class="car-card" data-name="Ford Transit" data-info="Model: Transit. Commercial Van. Engine: V6. Price: Contact for details." data-img="./transit.jpg">
+      <img src="./transit.jpg" alt="Ford Transit">
+      <h3>Transit</h3>
+    </div>
+    <div class="car-card" data-name="Ford Maverick" data-info="Model: Maverick. Compact Pickup. Engine: Hybrid/EcoBoost. Price: Contact for details." data-img="./maverick.jpg">
+      <img src="./maverick.jpg" alt="Ford Maverick">
+      <h3>Maverick</h3>
+    </div>
+    <div class="car-card" data-name="Ford Ranger" data-info="Model: Ranger. Mid-Size Pickup. Engine: EcoBoost. Price: Contact for details." data-img="./ranger.jpg">
+      <img src="./ranger.jpg" alt="Ford Ranger">
+      <h3>Ranger</h3>
+    </div>
+    <div class="car-card" data-name="Ford Fusion" data-info="Model: Fusion. Mid-Size Sedan. Engine: EcoBoost/Hybrid. Price: Contact for details." data-img="./fusion.jpg">
+      <img src="./fusion.jpg" alt="Ford Fusion">
+      <h3>Fusion</h3>
+    </div>
+    <div class="car-card" data-name="Ford Courier" data-info="Model: Courier. Compact Pickup/Van. Engine: Various. Price: Contact for details." data-img="./courier.jpg">
+      <img src="./courier.jpg" alt="Ford Courier">
+      <h3>Courier</h3>
+    </div>
+    <div class="car-card" data-name="Ford Everest" data-info="Model: Everest. Mid-Size SUV. Engine: Diesel. Price: Contact for details." data-img="./everest.jpg">
+      <img src="./everest.jpg" alt="Ford Everest">
+      <h3>Everest</h3>
+    </div>
+    <div class="car-card" data-name="Ford Puma" data-info="Model: Puma. Subcompact Crossover. Engine: EcoBoost Hybrid. Price: Contact for details." data-img="./puma.jpg">
+      <img src="./puma.jpg" alt="Ford Puma">
+      <h3>Puma</h3>
+    </div>
+    <div class="car-card" data-name="Ford Ka" data-info="Model: Ka. City Car. Engine: Small Displacement. Price: Contact for details." data-img="./ka.jpg">
+      <img src="./ka.jpg" alt="Ford Ka">
+      <h3>Ka</h3>
+    </div>
+    <div class="car-card" data-name="Ford Falcon" data-info="Model: Falcon. Full-Size Car. Engine: V6/V8. Price: Contact for details." data-img="./falcon.jpg">
+      <img src="./falcon.jpg" alt="Ford Falcon">
+      <h3>Falcon</h3>
+    </div>
+    <div class="car-card" data-name="Ford C-Max" data-info="Model: C-Max. Compact MPV. Engine: Hybrid/EcoBoost. Price: Contact for details." data-img="./c-max.jpg">
+      <img src="./c-max.jpg" alt="Ford C-Max">
+      <h3>C-Max</h3>
+    </div>
+    <div class="car-card" data-name="Ford S-Max" data-info="Model: S-Max. Large MPV. Engine: EcoBoost/Diesel. Price: Contact for details." data-img="./s-max.jpg">
+      <img src="./s-max.jpg" alt="Ford S-Max">
+      <h3>S-Max</h3>
+    </div>
+    <div class="car-card" data-name="Ford Kuga" data-info="Model: Kuga. Compact SUV (also Escape). Engine: EcoBoost/PHEV. Price: Contact for details." data-img="./kuga.jpg">
+      <img src="./kuga.jpg" alt="Ford Kuga">
+      <h3>Kuga</h3>
+    </div>
+    <div class="car-card" data-name="Ford Fiesta ST" data-info="Model: Fiesta ST. Hot Hatch. Engine: 1.5L EcoBoost. Horsepower: 200 hp. Price: Contact for details." data-img="./fiesta-st.jpg">
+      <img src="./fiesta-st.jpg" alt="Ford Fiesta ST">
+      <h3>Fiesta ST</h3>
+    </div>
+    <div class="car-card" data-name="Ford GT" data-info="Model: GT. Supercar. Engine: EcoBoost V6. Horsepower: 660 hp. Price: Contact for details." data-img="./gt.jpg">
+      <img src="./gt.jpg" alt="Ford GT">
+      <h3>GT</h3>
+    </div>
+    <div class="car-card" data-name="Ford Flex" data-info="Model: Flex. Full-Size Crossover. Engine: V6. Price: Contact for details." data-img="./flex.jpg">
+      <img src="./flex.jpg" alt="Ford Flex">
+      <h3>Flex</h3>
+    </div>
+    <div class="car-card" data-name="Ford Expedition" data-info="Model: Expedition. Full-Size SUV. Engine: EcoBoost V6. Price: Contact for details." data-img="./expendition.jpg">
+      <img src="./expendition.jpg" alt="Ford Expedition">
+      <h3>Expedition</h3>
+    </div>
+    <div class="car-card" data-name="Ford Freestyle" data-info="Model: Freestyle. Crossover SUV. Engine: V6. Price: Contact for details." data-img="./freestyle.jpg">
+      <img src="./freestyle.jpg" alt="Ford Freestyle">
+      <h3>Freestyle</h3>
+    </div>
+  </section>
+  
+  <div id="carModal" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <img id="modalImg" src="" alt="">
+      <h2 id="modalTitle"></h2>
+      <p id="modalInfo"></p>
+      <p style="margin-top:15px; color:#ffffff;"><a class="a" href="./contact.html">Please contact us for more details.</a></p>
+    </div>
+  </div>
+
+  <script>
+    const modal = document.getElementById("carModal");
+    const modalImg = document.getElementById("modalImg");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalInfo = document.getElementById("modalInfo");
+    const closeBtn = document.querySelector(".close");
+
+    document.querySelectorAll(".car-card").forEach(card => {
+      card.addEventListener("click", (event) => {
+        // Prevent action on nested links, which are only on Mustang
+        if (event.target.closest('a')) {
+          return;
+        }
+        
+        modal.style.display = "block";
+        modalImg.src = card.dataset.img;
+        modalTitle.textContent = card.dataset.name;
+        modalInfo.textContent = card.dataset.info;
+      });
+    });
+
+    closeBtn.onclick = () => (modal.style.display = "none");
+    window.onclick = (e) => { if (e.target === modal) modal.style.display = "none"; };
+  </script>
+</body>
+</html>
