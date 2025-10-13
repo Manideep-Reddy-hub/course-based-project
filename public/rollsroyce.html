@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rolls-Royce - Go-On</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #111;
+      color: black;
+      margin: 0;
+      padding: 0;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #000;
+      padding: 15px 40px;
+    }
+
+    nav .logo {
+      font-size: 24px;
+      font-weight: bold;
+      color: #00bfff;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+    }
+
+    nav ul li a {
+      color: white;
+      text-decoration: none;
+      font-size: 16px;
+    }
+
+    .brand-title {
+      text-align: center;
+      margin: 20px 0;
+      font-size: 28px;
+      color: #00bfff;
+    }
+
+    .cars {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      padding: 20px;
+      justify-items: center;
+    }
+
+    .car-card {
+      background: #222;
+      border-radius: 15px;
+      overflow: hidden;
+      text-align: center;
+      transition: transform 0.3s ease;
+      cursor: pointer;
+    }
+
+    .car-card:hover {
+      transform: scale(1.05);
+    }
+
+    .car-card img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+    }
+
+    .car-card h3 {
+      margin: 10px 0;
+    }
+
+    /* Modal Popup */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 100;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      overflow: auto;
+      background-color: rgba(0, 0, 0, 0.8);
+    }
+
+    .modal-content {
+      background-color: #1c1c1c;
+      margin: 8% auto;
+      padding: 20px;
+      border-radius: 10px;
+      width: 90%;
+      max-width: 600px;
+      color: white;
+      text-align: center;
+      position: relative;
+      line-height: 1.6;
+    }
+
+    .modal-content img {
+      width: 100%;
+      border-radius: 10px;
+      margin-bottom: 15px;
+    }
+
+    .close {
+      position: absolute;
+      top: 10px;
+      right: 15px;
+      color: white;
+      font-size: 24px;
+      cursor: pointer;
+    }
+
+    .close:hover {
+      color: red;
+    }
+
+    #modalInfo {
+      white-space: pre-line; /* Allows line breaks */
+    }
+    .a{
+      color: white;
+      text-decoration: none;
+    }
+    .a:hover{
+      color: #00bfff;
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="logo"><a href="index.html">Go-On</a></div>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="contact.html">Contact Us</a></li>
+    </ul>
+  </nav>
+
+  <h2 class="brand-title">Rolls-Royce Models</h2>
+
+  <section class="cars">
+    <div class="car-card" data-name="Rolls Royce Phantom" data-info="Model: Phantom. Luxury Sedan. Engine: V12. Price: Contact for details." data-img="./phantom.jpg">
+      <img src="./phantom.jpg" alt="Rolls Royce Phantom">
+      <h3>Phantom</h3>
+    </div>
+    <div class="car-card" data-name="Rolls Royce Ghost" data-info="Model: Ghost. Luxury Sedan. Engine: V12. Price: Contact for details." data-img="./ghost.jpg">
+      <img src="./ghost.jpg" alt="Rolls Royce Ghost">
+      <h3>Ghost</h3>
+    </div>
+    <div class="car-card" data-name="Rolls Royce Cullinan" data-info="Model: Cullinan. Luxury SUV. Engine: V12. Price: Contact for details." data-img="./cullinan.jpg">
+      <img src="./cullinan.jpg" alt="Rolls Royce Cullinan">
+      <h3>Cullinan</h3>
+    </div>
+    <div class="car-card" data-name="Rolls Royce Wraith" data-info="Model: Wraith. Luxury Coupe. Engine: V12. Price: Contact for details." data-img="./wraith.jpg">
+      <img src="./wraith.jpg" alt="Rolls Royce Wraith">
+      <h3>Wraith</h3>
+    </div>
+    <div class="car-card" data-name="Rolls Royce Dawn" data-info="Model: Dawn. Luxury Convertible. Engine: V12. Price: Contact for details." data-img="./dawn.jpg">
+      <img src="./dawn.jpg" alt="Rolls Royce Dawn">
+      <h3>Dawn</h3>
+    </div>
+    <div class="car-card" data-name="Rolls Royce Spectre" data-info="Model: Spectre. Electric Coupe. Type: EV. Price: Contact for details." data-img="./spectre.jpg">
+      <img src="./spectre.jpg" alt="Rolls Royce Spectre">
+      <h3>Spectre</h3>
+    </div>
+    <div class="car-card" data-name="Rolls Royce Silver Ghost" data-info="Model: Silver Ghost. Classic Luxury. Engine: Historical. Price: Contact for details." data-img="./silver-ghost.jpg">
+      <img src="./silver-ghost.jpg" alt="Rolls Royce Silver Ghost">
+      <h3>Silver Ghost</h3>
+    </div>
+    <div class="car-card" data-name="Rolls Royce Corniche" data-info="Model: Corniche. Classic Convertible. Engine: V8. Price: Contact for details." data-img="./corniche.jpg">
+      <img src="./corniche.jpg" alt="Rolls Royce Corniche">
+      <h3>Corniche</h3>
+    </div>
+    <div class="car-card" data-name="Rolls Royce Park Ward" data-info="Model: Park Ward. Coachbuilt Luxury. Engine: V12. Price: Contact for details." data-img="./park-ward.jpg">
+      <img src="./park-ward.jpg" alt="Rolls Royce Park Ward">
+      <h3>Park Ward</h3>
+    </div>
+    <div class="car-card" data-name="Rolls Royce Camargue" data-info="Model: Camargue. Luxury Coupe. Engine: V8. Price: Contact for details." data-img="./camargue.jpg">
+      <img src="./camargue.jpg" alt="Rolls Royce Camargue">
+      <h3>Camargue</h3>
+    </div>
+    <div class="car-card" data-name="Rolls Royce Silver Seraph" data-info="Model: Silver Seraph. Luxury Sedan. Engine: V12. Price: Contact for details." data-img="./sareph.jpg">
+      <img src="./sareph.jpg" alt="Rolls Royce Silver Seraph">
+      <h3>Silver Seraph</h3>
+    </div>
+    <div class="car-card" data-name="Rolls Royce Boat Tail" data-info="Model: Boat Tail. Coachbuilt Commission. Engine: V12. Price: Bespoke." data-img="./boat-tail.jpg">
+      <img src="./boat-tail.jpg" alt="Rolls Royce Boat Tail">
+      <h3>Boat Tail</h3>
+    </div>
+  </section>
+  
+  <div id="carModal" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <img id="modalImg" src="" alt="">
+      <h2 id="modalTitle"></h2>
+      <p id="modalInfo"></p>
+      <p style="margin-top:15px; color:#ffffff;"><a class="a" href="./contact.html">Please contact us for more details.</a></p>
+    </div>
+  </div>
+
+  <script>
+    const modal = document.getElementById("carModal");
+    const modalImg = document.getElementById("modalImg");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalInfo = document.getElementById("modalInfo");
+    const closeBtn = document.querySelector(".close");
+
+    document.querySelectorAll(".car-card").forEach(card => {
+      card.addEventListener("click", () => {
+        modal.style.display = "block";
+        modalImg.src = card.dataset.img;
+        modalTitle.textContent = card.dataset.name;
+        modalInfo.textContent = card.dataset.info;
+      });
+    });
+
+    closeBtn.onclick = () => (modal.style.display = "none");
+    window.onclick = (e) => { if (e.target === modal) modal.style.display = "none"; };
+  </script>
+</body>
+</html>

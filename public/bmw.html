@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BMW - Go-On</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #111;
+      color: black;
+      margin: 0;
+      padding: 0;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #000;
+      padding: 15px 40px;
+    }
+
+    nav .logo {
+      font-size: 24px;
+      font-weight: bold;
+      color: #00bfff;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+    }
+
+    nav ul li a {
+      color: white;
+      text-decoration: none;
+      font-size: 16px;
+    }
+
+    .brand-title {
+      text-align: center;
+      margin: 20px 0;
+      font-size: 28px;
+      color: #00bfff;
+    }
+
+    .cars {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      padding: 20px;
+      justify-items: center;
+    }
+
+    .car-card {
+      background: #222;
+      border-radius: 15px;
+      overflow: hidden;
+      text-align: center;
+      transition: transform 0.3s ease;
+      cursor: pointer;
+    }
+
+    .car-card:hover {
+      transform: scale(1.05);
+    }
+
+    .car-card img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+    }
+
+    .car-card h3 {
+      margin: 10px 0;
+    }
+
+    /* Modal Popup */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 100;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      overflow: auto;
+      background-color: rgba(0, 0, 0, 0.8);
+    }
+
+    .modal-content {
+      background-color: #1c1c1c;
+      margin: 8% auto;
+      padding: 20px;
+      border-radius: 10px;
+      width: 90%;
+      max-width: 600px;
+      color: white;
+      text-align: center;
+      position: relative;
+      line-height: 1.6;
+    }
+
+    .modal-content img {
+      width: 100%;
+      border-radius: 10px;
+      margin-bottom: 15px;
+    }
+
+    .close {
+      position: absolute;
+      top: 10px;
+      right: 15px;
+      color: white;
+      font-size: 24px;
+      cursor: pointer;
+    }
+
+    .close:hover {
+      color: red;
+    }
+
+    #modalInfo {
+      white-space: pre-line; /* Allows line breaks */
+    }
+    .a{
+      color: white;
+      text-decoration: none;
+    }
+    .a:hover{
+      color: #00bfff;
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="logo"><a href="index.html">Go-On</a></div>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="contact.html">Contact Us</a></li>
+    </ul>
+  </nav>
+
+  <h2 class="brand-title">BMW Models</h2>
+
+  <section class="cars">
+    <div class="car-card" data-name="BMW X5" data-info="Model: BMW X5 Engine: 3.0L TwinPower Turbo Horsepower: 335 hp Price: ₹95 Lakh" data-img="./x5.jpg">
+      <img src="./x5.jpg" alt="BMW X5">
+      <h3>BMW X5</h3>
+    </div>
+
+    <div class="car-card" data-name="BMW 7 Series" data-info="Model: BMW 7 Series Engine: 3.0L TwinPower Turbo Horsepower: 375 hp Price: ₹1.8 Crore" data-img="./7_series.jpg">
+      <img src="./7_series.jpg" alt="BMW 7 Series">
+      <h3>BMW 7 Series</h3>
+    </div>
+
+    <div class="car-card" data-name="BMW M4" data-info="Model: BMW M4 Engine: 3.0L Twin Turbo Horsepower: 510 hp Price: ₹1.5 Crore" data-img="./m4.jpg">
+      <img src="./m4.jpg" alt="BMW M4">
+      <h3>BMW M4</h3>
+    </div>
+
+    <div class="car-card" data-name="BMW X1" data-info="Model: BMW X1 Engine: 2.0L TwinPower Turbo Horsepower: 192 hp Price: ₹50 Lakh" data-img="./x1.jpg">
+      <img src="./x1.jpg" alt="BMW X1">
+      <h3>BMW X1</h3>
+    </div>
+
+    <div class="car-card" data-name="BMW X3" data-info="Model: BMW X3 Engine: 2.0L TwinPower Turbo Horsepower: 252 hp Price: ₹68 Lakh" data-img="./x3.jpg">
+      <img src="./x3.jpg" alt="BMW X3">
+      <h3>BMW X3</h3>
+    </div>
+
+    <div class="car-card" data-name="BMW X6" data-info="Model: BMW X6 Engine: 3.0L TwinPower Turbo Horsepower: 375 hp Price: ₹1.0 Crore" data-img="./x6.jpg">
+      <img src="./x6.jpg" alt="BMW X6">
+      <h3>BMW X6</h3>
+    </div>
+
+    <div class="car-card" data-name="BMW X7" data-info="Model: BMW X7Engine: 6-cylinder TwinPower Turbo Horsepower: 381 hp Price: ₹1.2 Crore" data-img="./x7.jpg">
+      <img src="./x7.jpg" alt="BMW X7">
+      <h3>BMW X7</h3>
+    </div>
+
+    <div class="car-card" data-name="BMW 5 Series" data-info="Model: BMW 5 Series Engine: 2.0L TwinPower Turbo Horsepower: 252 hp Price: ₹70 Lakh" data-img="./5_series.png">
+      <img src="./5_series.png" alt="BMW 5 Series">
+      <h3>BMW 5 Series</h3>
+    </div>
+
+    <div class="car-card" data-name="BMW 3 Series" data-info="Model: BMW 3 Series Engine: 2.0L TwinPower Turbo Horsepower: 255 hp Price: ₹55 Lakh" data-img="./3_series.png">
+      <img src="./3_series.png" alt="BMW 3 Series">
+      <h3>BMW 3 Series</h3>
+    </div>
+
+    <div class="car-card" data-name="BMW 4 Series" data-info="Model: BMW 4 Series Engine: 2.0L TwinPower Turbo Horsepower: 255 hp Price: ₹65 Lakh" data-img="./4_series.png">
+      <img src="./4_series.png" alt="BMW 4 Series">
+      <h3>BMW 4 Series</h3>
+    </div>
+
+    <div class="car-card" data-name="BMW 8 Series" data-info="Model: BMW 8 Series Engine: 3.0L TwinPower Turbo Horsepower: 340 hp Price: ₹1.6 Crore" data-img="./8_series.png">
+      <img src="./8_series.png" alt="BMW 8 Series">
+      <h3>BMW 8 Series</h3>
+    </div>
+
+    <div class="car-card" data-name="BMW Z4" data-info="Model: BMW Z4 Engine: 2.0L TwinPower Turbo Horsepower: 255 hp Price: ₹90 Lakh" data-img="./z4.jpg">
+      <img src="./z4.jpg" alt="BMW Z4">
+      <h3>BMW Z4</h3>
+    </div>
+
+    <div class="car-card" data-name="BMW i3" data-info="Model: BMW i3 Type: Electric Vehicle Horsepower: 170 hp Range: 250 km Price: ₹45 Lakh" data-img="./i3.jpg">
+      <img src="./i3.jpg" alt="BMW i3">
+      <h3>BMW i3</h3>
+    </div>
+
+    <div class="car-card" data-name="BMW i4" data-info="Model: BMW i4 Type: Electric Sedan Horsepower: 340 hp Range: 590 km Price: ₹80 Lakh" data-img="./i4.jpg">
+      <img src="./i4.jpg" alt="BMW i4">
+      <h3>BMW i4</h3>
+    </div>
+
+    <div class="car-card" data-name="BMW i7" data-info="Model: BMW i7 Type: Electric Luxury Sedan Horsepower: 544 hp Range: 625 km Price: ₹1.9 Crore" data-img="./i7.jpg">
+      <img src="./i7.jpg" alt="BMW i7">
+      <h3>BMW i7</h3>
+    </div>
+
+    <div class="car-card" data-name="BMW iX" data-info="Model: BMW iX Type: Electric SUV Horsepower: 326 hp Range: 500 km Price: ₹1.2 Crore" data-img="./ix.jpg">
+      <img src="./ix.jpg" alt="BMW iX">
+      <h3>BMW iX</h3>
+    </div>
+
+    <div class="car-card" data-name="BMW iX3" data-info="Model: BMW iX3 Type: Electric SUV Horsepower: 282 hp Range: 460 km Price: ₹75 Lakh" data-img="./ix3.jpg">
+      <img src="./ix3.jpg" alt="BMW iX3">
+      <h3>BMW iX3</h3>
+    </div>
+
+    <div class="car-card" data-name="BMW M2" data-info="Model: BMW M2 Engine: 3.0L Twin Turbo Horsepower: 453 hp Price: ₹1.1 Crore" data-img="./m2.jpg">
+      <img src="./m2.jpg" alt="BMW M2">
+      <h3>BMW M2</h3>
+    </div>
+
+    <div class="car-card" data-name="BMW M5" data-info="Model: BMW M5 Engine: 4.4L V8 Twin Turbo Horsepower: 600 hp Price: ₹1.8 Crore" data-img="./m5.jpg">
+      <img src="./m5.jpg" alt="BMW M5">
+      <h3>BMW M5</h3>
+    </div>
+
+    <div class="car-card" data-name="BMW M8" data-info="Model: BMW M8 Engine: 4.4L V8 Twin Turbo Horsepower: 625 hp Price: ₹2.4 Crore" data-img="./m8.jpg">
+      <img src="./m8.jpg" alt="BMW M8">
+      <h3>BMW M8</h3>
+    </div>
+  </section>
+
+  <!-- Modal -->
+  <div id="carModal" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <img id="modalImg" src="" alt="">
+      <h2 id="modalTitle"></h2>
+      <p id="modalInfo"></p>
+      <p style="margin-top:15px; color:#ffffff;"><a class="a" href="./contact.html">Please contact us for more details.</a></p>
+    </div>
+  </div>
+
+  <script>
+    const modal = document.getElementById("carModal");
+    const modalImg = document.getElementById("modalImg");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalInfo = document.getElementById("modalInfo");
+    const closeBtn = document.querySelector(".close");
+
+    document.querySelectorAll(".car-card").forEach(card => {
+      card.addEventListener("click", () => {
+        modal.style.display = "block";
+        modalImg.src = card.dataset.img;
+        modalTitle.textContent = card.dataset.name;
+        modalInfo.textContent = card.dataset.info;
+      });
+    });
+
+    closeBtn.onclick = () => (modal.style.display = "none");
+    window.onclick = (e) => { if (e.target === modal) modal.style.display = "none"; };
+  </script>
+</body>
+</html>
